@@ -1,4 +1,3 @@
-
 <?php
 
 // Aktifkan output buffering untuk mencegah output
