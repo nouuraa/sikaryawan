@@ -1,4 +1,3 @@
-
 <?php
 
 // Jalankan session terlebih dahulu
