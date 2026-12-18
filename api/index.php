@@ -1,19 +1,20 @@
 
 <?php
 
-// Ambil alamat halaman yang diminta
+// Aktifkan output buffering untuk mencegah output
+// terkirim sebelum header dan session disiapkan.
+ob_start();
+
+// Jalankan router
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $path = trim($path, '/');
 
-// Jika halaman utama
 if ($path === '') {
     $page = 'index.php';
 } else {
-    // Hilangkan ekstensi .php jika ada
     $page = preg_replace('/\.php$/', '', $path) . '.php';
 }
 
-// Daftar halaman yang boleh dibuka
 $allowedPages = [
     'index.php',
     'login.php',
@@ -35,7 +36,6 @@ if (!in_array($page, $allowedPages, true)) {
     exit('Halaman tidak ditemukan.');
 }
 
-// Jalankan halaman PHP
 $file = dirname(__DIR__) . '/' . $page;
 
 if (is_file($file)) {
