@@ -12,7 +12,7 @@ define('DB_HOST', getenv('PGHOST') ?: 'aws-1-eu-west-1.pooler.supabase.com');
 define('DB_PORT', getenv('PGPORT') ?: '6543');
 define('DB_NAME', getenv('PGDATABASE') ?: 'postgres');
 define('DB_USER', getenv('PGUSER') ?: 'postgres.hcbnmdagebyoclhdxjjn');
-define('DB_PASS', getenv('PGPASSWORD') ?: '');
+define('DB_PASS', getenv('PGPASSWORD') ?: 'NouraZT_123');
 define('DB_SSLMODE', getenv('PGSSLMODE') ?: 'require');
 define('DB_CHARSET', 'utf8mb4');
 
