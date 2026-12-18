@@ -1,7 +1,5 @@
 <?php
 
-// Aktifkan output buffering untuk mencegah output
-// terkirim sebelum header dan session disiapkan.
 ob_start();
 
 // Jalankan router
