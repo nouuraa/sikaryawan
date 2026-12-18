@@ -1,5 +1,7 @@
 <?php
-
+if (headers_sent($f, $l)) {
+    exit("DEBUG: output sudah keluar sebelum script jalan di $f:$l");
+}
 ob_start();
 
 // Jalankan router
