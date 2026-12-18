@@ -16,10 +16,10 @@ $st = db()->prepare(
     "SELECT u.id, u.id_karyawan, u.nama, u.aktif, d.nama AS divisi,
             j.kode, j.label_pendek, j.kategori,
             COUNT(l.id) AS total_laporan,
-            COALESCE(SUM(l.status = 'pending'), 0) AS pending,
-            COALESCE(SUM(l.status = 'disetujui'), 0) AS disetujui,
-            COALESCE(SUM(l.status = 'ditolak'), 0) AS ditolak,
-            COALESCE(SUM(l.status <> 'ditolak'), 0) AS tidak_ditolak
+            COALESCE(SUM(CASE WHEN l.status = 'pending' THEN 1 ELSE 0 END), 0) AS pending,
+            COALESCE(SUM(CASE WHEN l.status = 'disetujui' THEN 1 ELSE 0 END), 0) AS disetujui,
+            COALESCE(SUM(CASE WHEN l.status = 'ditolak' THEN 1 ELSE 0 END), 0) AS ditolak,
+            COALESCE(SUM(CASE WHEN l.status <> 'ditolak' THEN 1 ELSE 0 END), 0) AS tidak_ditolak
      FROM users u
      LEFT JOIN divisi d ON d.id = u.divisi_id
      LEFT JOIN laporan l ON l.user_id = u.id AND l.tanggal BETWEEN ? AND ?

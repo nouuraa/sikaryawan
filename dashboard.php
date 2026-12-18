@@ -12,8 +12,8 @@ $akhirBulan = date('Y-m-t');
 // Statistik bulan ini (laporan yang tidak ditolak)
 $st = $db->prepare(
     "SELECT
-        COALESCE(SUM(j.kategori = 'hadir'), 0) AS hadir,
-        COALESCE(SUM(j.kategori <> 'hadir'), 0) AS izin
+        COALESCE(SUM(CASE WHEN j.kategori = 'hadir' THEN 1 ELSE 0 END), 0) AS hadir,
+        COALESCE(SUM(CASE WHEN j.kategori <> 'hadir' THEN 1 ELSE 0 END), 0) AS izin
      FROM laporan l JOIN jenis_status j ON j.id = l.jenis_id
      WHERE l.user_id = ? AND l.tanggal BETWEEN ? AND ? AND l.status <> 'ditolak'"
 );

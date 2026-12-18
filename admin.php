@@ -34,8 +34,8 @@ $pending = (int)$db->query("SELECT COUNT(*) FROM laporan WHERE status = 'pending
 $awalBulan = date('Y-m-01');
 $statKaryawan = $db->prepare(
     "SELECT u.id, u.nama,
-            COALESCE(SUM(j.kategori = 'hadir'), 0) AS hadir,
-            COALESCE(SUM(j.kategori = 'tidak_hadir'), 0) AS tidak_hadir
+            COALESCE(SUM(CASE WHEN j.kategori = 'hadir' THEN 1 ELSE 0 END), 0) AS hadir,
+            COALESCE(SUM(CASE WHEN j.kategori = 'tidak_hadir' THEN 1 ELSE 0 END), 0) AS tidak_hadir
      FROM users u
      LEFT JOIN laporan l
        ON l.user_id = u.id AND l.tanggal BETWEEN ? AND ? AND l.status <> 'ditolak'

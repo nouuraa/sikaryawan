@@ -1,14 +1,29 @@
 # SiKaryawan — Sistem Pelaporan Ketidakhadiran & Izin Karyawan
 
-Aplikasi web PHP + MySQL (PDO) untuk XAMPP, dengan tampilan mobile-first sesuai wireframe.
+Aplikasi web PHP + PostgreSQL/Supabase (PDO) dengan tampilan mobile-first sesuai wireframe.
 
-## Instalasi (XAMPP)
+## Instalasi PostgreSQL / Supabase
+
+1. Buka Supabase SQL Editor dan jalankan `database/sikaryawan_postgres.sql`.
+2. Set environment variable `PGPASSWORD` dengan password database Supabase.
+3. Konfigurasi host, port, database, dan user sudah memakai nilai Supabase yang diberikan.
+4. Pastikan PHP memiliki ekstensi `pdo_pgsql`, lalu buka aplikasi melalui web server.
+
+Contoh PowerShell:
+
+```powershell
+$env:PGPASSWORD = "password-database-supabase"
+```
+
+Untuk menggunakan MySQL/XAMPP lama, set `DB_DRIVER=mysql` dan atur `PGHOST`, `PGDATABASE`, `PGUSER`, `PGPASSWORD` sesuai konfigurasi MySQL.
+
+## Instalasi (XAMPP/MySQL lama)
 
 1. Jalankan **Apache** dan **MySQL** di XAMPP Control Panel.
 2. Ekstrak folder `sikaryawan` ke `C:\xampp\htdocs\` sehingga menjadi `C:\xampp\htdocs\sikaryawan\`.
 3. Buka `http://localhost/phpmyadmin` → tab **Import** → pilih `database/sikaryawan.sql` → **Import**.
    (Database `sikaryawan` dibuat otomatis.)
-4. Buka **http://localhost/sikaryawan/** di browser (di HP: gunakan IP komputer, mis. `http://192.168.1.10/sikaryawan/`).
+4. Set `DB_DRIVER=mysql` dan buka **http://localhost/sikaryawan/** di browser.
 
 Jika MySQL Anda memakai password untuk `root`, ubah `includes/config.php`.
 
